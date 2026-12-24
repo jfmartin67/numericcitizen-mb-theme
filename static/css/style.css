@@ -711,6 +711,8 @@ article.post--single       { margin-bottom: var(--conversation-gap, 50px); }
 
 
 .site-footer__explore,
+.site-footer__support,
+.site-footer__credit-note,
 .site-footer__copyright {
   font-size: 0.8125rem;
   color: var(--text-muted);
