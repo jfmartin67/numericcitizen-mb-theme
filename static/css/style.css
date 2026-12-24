@@ -54,7 +54,7 @@
     --border:      #e0e0e0;
     --text:        #1a1a1a;
     --text-muted:  #666;
-    --accent:         #007aff;
+    --accent:         #006ae0;
     --accent-hover:   #005ecb;
     --accent-visited: #1a4d88;
   }
@@ -68,7 +68,7 @@ html.nc-light {
   --border:         #e0e0e0;
   --text:           #1a1a1a;
   --text-muted:     #666;
-  --accent:         #007aff;
+  --accent:         #006ae0;
   --accent-hover:   #005ecb;
   --accent-visited: #1a4d88;
 }
