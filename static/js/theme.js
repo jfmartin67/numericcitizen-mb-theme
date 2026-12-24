@@ -185,7 +185,11 @@
   if (!btn) return;
 
   function isLight() {
-    return document.documentElement.classList.contains('nc-light');
+    var html = document.documentElement;
+    if (html.classList.contains('nc-light')) return true;
+    if (html.classList.contains('nc-dark'))  return false;
+    // No saved choice yet: follow the system preference, like matrix.js
+    return window.matchMedia('(prefers-color-scheme: light)').matches;
   }
 
   function setLight() {

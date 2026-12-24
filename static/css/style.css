@@ -28,6 +28,7 @@
 
 /* ── Design Tokens ───────────────────────────────────────── */
 :root {
+  color-scheme: dark;
   --bg:              #0f0f0f;
   --bg-surface:      #1a1a1a;
   --sidebar-bg:      #080808;
@@ -48,13 +49,14 @@
 
 @media (prefers-color-scheme: light) {
   :root:not(.nc-dark) {
+    color-scheme: light;
     --bg:          #fafafa;
     --bg-surface:  #f3f3f3;
     --sidebar-bg:  #ececec;
     --border:      #e0e0e0;
     --text:        #1a1a1a;
     --text-muted:  #666;
-    --accent:         #007aff;
+    --accent:         #006ae0;
     --accent-hover:   #005ecb;
     --accent-visited: #1a4d88;
   }
@@ -62,18 +64,20 @@
 
 /* Manual overrides (saved preference beats system preference) */
 html.nc-light {
+  color-scheme: light;
   --bg:             #fafafa;
   --bg-surface:     #f3f3f3;
   --sidebar-bg:     #ececec;
   --border:         #e0e0e0;
   --text:           #1a1a1a;
   --text-muted:     #666;
-  --accent:         #007aff;
+  --accent:         #006ae0;
   --accent-hover:   #005ecb;
   --accent-visited: #1a4d88;
 }
 
 html.nc-dark {
+  color-scheme: dark;
   --bg:          #0f0f0f;
   --bg-surface:  #1a1a1a;
   --sidebar-bg:  #080808;
@@ -89,6 +93,10 @@ html.nc-dark {
 [hidden] { display: none !important; }
 
 /* ── Base ────────────────────────────────────────────────── */
+/* Keep embeds (polls, Ko-fi) out of color-scheme, or browsers paint an opaque
+   white backdrop behind transparent iframes in dark mode */
+iframe { color-scheme: normal; }
+
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 
 body {
@@ -687,6 +695,13 @@ article.post--single       { margin-bottom: var(--conversation-gap, 50px); }
 
 .pagination__btn--next { margin-left: auto; }
 
+/* ── Micro.blog conversation and reply form ──────────────── */
+/* Markup comes from micro.blog/conversation.js, outside .post__content.
+   Scoped on purpose: a global a { color } rule would also hit date links. */
+.microblog_conversation a,
+.microblog_conversation a:visited { color: var(--accent); }
+.microblog_conversation a:hover   { color: var(--accent-hover); }
+
 /* ── Footer ──────────────────────────────────────────────── */
 .site-footer {
   padding: 2rem 0 1.25rem;
@@ -711,6 +726,8 @@ article.post--single       { margin-bottom: var(--conversation-gap, 50px); }
 
 
 .site-footer__explore,
+.site-footer__support,
+.site-footer__credit-note,
 .site-footer__copyright {
   font-size: 0.8125rem;
   color: var(--text-muted);

@@ -40,7 +40,7 @@
 
 /* Light-mode overrides (if you want different accent colours in light mode):
 :root:not(.nc-dark) {
-  --accent:         #007aff;
+  --accent:         #006ae0;
   --accent-hover:   #005ecb;
   --accent-visited: #1a4d88;
 }
