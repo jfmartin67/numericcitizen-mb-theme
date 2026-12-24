@@ -28,6 +28,7 @@
 
 /* ── Design Tokens ───────────────────────────────────────── */
 :root {
+  color-scheme: dark;
   --bg:              #0f0f0f;
   --bg-surface:      #1a1a1a;
   --sidebar-bg:      #080808;
@@ -48,6 +49,7 @@
 
 @media (prefers-color-scheme: light) {
   :root:not(.nc-dark) {
+    color-scheme: light;
     --bg:          #fafafa;
     --bg-surface:  #f3f3f3;
     --sidebar-bg:  #ececec;
@@ -62,6 +64,7 @@
 
 /* Manual overrides (saved preference beats system preference) */
 html.nc-light {
+  color-scheme: light;
   --bg:             #fafafa;
   --bg-surface:     #f3f3f3;
   --sidebar-bg:     #ececec;
@@ -74,6 +77,7 @@ html.nc-light {
 }
 
 html.nc-dark {
+  color-scheme: dark;
   --bg:          #0f0f0f;
   --bg-surface:  #1a1a1a;
   --sidebar-bg:  #080808;
@@ -89,6 +93,10 @@ html.nc-dark {
 [hidden] { display: none !important; }
 
 /* ── Base ────────────────────────────────────────────────── */
+/* Keep embeds (polls, Ko-fi) out of color-scheme, or browsers paint an opaque
+   white backdrop behind transparent iframes in dark mode */
+iframe { color-scheme: normal; }
+
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 
 body {
