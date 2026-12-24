@@ -2,7 +2,7 @@
 
 A clean, minimal, dark-first theme for [Micro.blog](https://micro.blog), built by [Numeric Citizen](https://numericcitizen.me). It features a left sidebar layout, an animated Matrix-style background, a first-class Photos page, a full archive view, and a polished dark/light mode toggle — all without requiring any plugins.
 
-**Current version:** 1.1.1
+**Current version:** 1.1.2
 
 ---
 
@@ -331,7 +331,7 @@ Complete list of CSS custom properties defined in `style.css`:
 | `--border` | `#2a2a2a` | `#e0e0e0` | Dividers, borders |
 | `--text` | `#e2e2e2` | `#1a1a1a` | Primary text |
 | `--text-muted` | `#888` | `#666` | Secondary text, metadata |
-| `--accent` | `#007aff` | `#007aff` | Links, active states |
+| `--accent` | `#007aff` | `#006ae0` | Links, active states |
 | `--accent-hover` | `#3395ff` | `#005ecb` | Link hover |
 | `--accent-visited` | `#3d6fa8` | `#1a4d88` | Visited links |
 | `--radius` | `6px` | `6px` | Base border radius |
@@ -364,9 +364,10 @@ Photos grid adapts independently:
 
 ### Version Bumping
 
-Three files must be updated together when bumping the theme version:
+Four files must be updated together when bumping the theme version:
 
 - `plugin.json` — `"version"` field
+- `data/theme.json`: `"version"` field (shown in the site footer, and used in the `custom.css` query param)
 - `layouts/_default/baseof.html` — fallback version string in `?v=` query params
 - `layouts/partials/head.html` — fallback version string in `?v=` query param
 
