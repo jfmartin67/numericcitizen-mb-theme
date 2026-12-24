@@ -687,6 +687,13 @@ article.post--single       { margin-bottom: var(--conversation-gap, 50px); }
 
 .pagination__btn--next { margin-left: auto; }
 
+/* ── Micro.blog conversation and reply form ──────────────── */
+/* Markup comes from micro.blog/conversation.js, outside .post__content.
+   Scoped on purpose: a global a { color } rule would also hit date links. */
+.microblog_conversation a,
+.microblog_conversation a:visited { color: var(--accent); }
+.microblog_conversation a:hover   { color: var(--accent-hover); }
+
 /* ── Footer ──────────────────────────────────────────────── */
 .site-footer {
   padding: 2rem 0 1.25rem;
