@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $posts := where (where (where .Site.RegularPages "Section" "ne" "") "Section" "ne" "replies") "Section" "ne" "transcripts" }}
+{{ $posts := where (where (where (where .Site.RegularPages "Section" "ne" "") "Section" "ne" "replies") "Section" "ne" "transcripts") "Type" "ne" "newsletter" }}
 {{ $paginator := .Paginate $posts 10 }}
 
 {{/* Posts view — visible by default, hidden on /archive/ by JS */}}
